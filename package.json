@@ -1,0 +1,40 @@
+{
+  "name": "pi-mistral-vibe",
+  "version": "0.1.0",
+  "description": "Small, request-scoped guidance for Mistral 5 Nano and local aliases in Pi.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:sumpfgottheit/pi-mistral-vibe",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-coding-agent",
+    "mistral"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "files": [
+    "src/",
+    "examples/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.12.0 <2"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.12.0",
+    "@earendil-works/pi-coding-agent": "1.12.0",
+    "@types/node": "22.19.1",
+    "typescript": "5.9.3"
+  }
+}
