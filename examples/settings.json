@@ -3,8 +3,7 @@
     "enabled": true,
     "models": [
       { "provider": "newapi", "id": "nemochonk-nano-95b" },
-      { "provider": "newapi", "id": "openrouter/mistral-5-nano" },
-      { "provider": "newapi", "id": "openrouter/mistral-5-flash" }
+      { "provider": "local", "id": "your-mistral-alias" }
     ]
   }
 }
