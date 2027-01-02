@@ -19,16 +19,15 @@ and [Pi Context Economy](https://github.com/sumpfgottheit/pi-context-economy).
 
 ## Select models
 
-By default, only these exact, case-sensitive pairs receive the prompt.
+By default, only this exact, case-sensitive pair receives the prompt.
 
 | Provider | Model ID |
 | --- | --- |
 | `newapi` | `nemochonk-nano-95b` |
-| `newapi` | `openrouter/mistral-5-nano` |
 
 Check `pi --list-models` for the IDs on your installation.
 Merge the `mistralVibe` key from [examples/settings.json](examples/settings.json)
-into `~/.pi/agent/settings.json` to **also enable Flash**.
+into `~/.pi/agent/settings.json` to **also enable your own aliases**.
 The `models` array replaces the defaults. List each local alias separately.
 An empty list matches nothing. Reload Pi after editing settings or the prompt file.
 

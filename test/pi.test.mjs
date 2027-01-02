@@ -15,8 +15,8 @@ const { getCurrentSystemPrompt, getCurrentTools } = await import("@earendil-work
 const packageDir = fileURLToPath(new URL("../", import.meta.url));
 const guidance = readFileSync(join(packageDir, "src/guidance.md"), "utf8").trim();
 const example = JSON.parse(readFileSync(join(packageDir, "examples/settings.json"), "utf8"));
-const [maya, nano, flash] = example.mistralVibe.models;
-const other = { ...nano, id: "openrouter/mistral-5-nano-preview" };
+const [maya, alias] = example.mistralVibe.models;
+const other = { ...maya, id: `${maya.id}-preview` };
 const messages = [
   { role: "system", content: "Base", sections: { project: "Project rules" }, timestamp: 0,
     toolsAdded: [{ name: "read", description: "Read a file", parameters: { type: "object" } }] },
@@ -59,26 +59,25 @@ async function load(t, settings) {
   };
 }
 
-test("defaults use exact provider and model IDs, Flash is opt-in", async t => {
+test("defaults use exact provider and model IDs, other aliases are opt-in", async t => {
   const check = await load(t);
   await check(maya, true);
-  await check(nano, true);
-  await check({ ...nano, provider: "local" }, false);
+  await check({ ...maya, provider: "local" }, false);
   await check(other, false);
-  await check(flash, false);
+  await check(alias, false);
 });
 
-test("example applies once per request during Nano → other → Flash", async t => {
+test("example applies once per request while switching models", async t => {
   const check = await load(t, example);
-  for (const pair of [nano, nano, other, flash, flash, other]) {
+  for (const pair of [maya, maya, other, alias, alias, other]) {
     await check(pair, pair !== other);
   }
 });
 
 test("explicit model list replaces defaults", async t => {
-  const alias = { provider: "local", id: "custom-nano" };
-  const check = await load(t, { mistralVibe: { models: [alias] } });
-  await check(alias, true);
+  const custom = { provider: "local", id: "custom-nano" };
+  const check = await load(t, { mistralVibe: { models: [custom] } });
+  await check(custom, true);
   await check(maya, false);
 });
 

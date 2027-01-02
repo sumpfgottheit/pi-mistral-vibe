@@ -3,7 +3,6 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const defaults = [
   { provider: "newapi", id: "nemochonk-nano-95b" },
-  { provider: "newapi", id: "openrouter/mistral-5-nano" },
 ];
 
 function matches(config: unknown, provider: string, id: string): boolean {
